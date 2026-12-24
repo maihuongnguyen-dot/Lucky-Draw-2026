@@ -15,6 +15,8 @@ button,input,textarea{font:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
 </style>
+<style id="cho">html{background:#8a0a10}body{visibility:hidden}</style>
+<script>setTimeout(function(){var c=document.getElementById("cho");if(c)c.remove()},5000)</script>
 </head>
 <body>
 
@@ -672,13 +674,14 @@ if(!S.cfg.trimmed){Promise.all(S.cfg.logos.map(l=>l?trim(l):'')).then(a=>{S.cfg.
 renderHead();renderInfo();idle();label();musBtn();
 
 /* cài đặt chung: đọc file caidat.json đặt cạnh index.html (chỉ lấy phần cài đặt, giữ nguyên kết quả) */
+const hien=()=>{const e=document.getElementById('cho');if(e)e.remove()};
 fetch('caidat.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(o=>{
   const c=o&&o.S&&o.S.cfg;
-  if(!c||!o.saved||S.shared===o.saved)return;
+  if(!c||!o.saved||S.shared===o.saved){hien();return}
   const next=Object.assign({},S,{cfg:Object.assign(JSON.parse(JSON.stringify(DEF)),c),shared:o.saved});
   localStorage.setItem(KEY,JSON.stringify(next));
   location.reload();
-}).catch(()=>{});
+}).catch(hien);
 }
 </script>
 </body>
